@@ -53,6 +53,7 @@ As you browse current and past job listings, use them as your source of truth fo
 - [Elixir Forum](https://forum.elixirforum.com/c/jobs-member-profiles/elixir-jobs/16) has a dedicated space for job listings and people looking for work. Be sure to subscribe to the email notifications so you get a ping when a new thread lands.
 - [Elixir Slack](https://join.slack.com/t/elixir-lang/shared_invite/zt-4io3jq3v8-Ag4Wf7_LKXkvr9p2UTpx_g) also has `#jobs`, `#jobs_chat`, and `#job-seekers` channels. Again, set up notifications.
 - [Elixir Discord](https://discord.gg/JyRYt3rJ7) has a job board.
+- [Elixir Hub](https://elixir-hub.com/jobs) has a job board too.
 - Newsletters like [ElixirWeekly](https://elixirweekly.net/) and [Elixir Radar](https://elixir-radar.com/) can list jobs on occasion.
 - [Async Elixir Conf](https://async.elixirconf.com/) has a job board. It is a quiet site, but it is where I found the listing for [my current job at RxVortex](/posts/2026/11/new-job-rxvortex/) after a Slack conversation.
 
