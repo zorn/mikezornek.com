@@ -8,7 +8,9 @@ tags:
   - career
 ---
 
-_This post was originally written for my old ElixirFocus blog, and transfer here after its closure._
+_Update, November 2026: I wrote a fresh version of this post, [Notes on Finding an Elixir Job](/posts/2026/11/finding-an-elixir-job/). Some links below are out of date._
+
+_This post was originally written for my old ElixirFocus blog, and transferred here after its closure._
 
 The following is a collection of resources and suggestions for people looking to acquire full time or project specific employment writing Elixir. I [personally lean more on consulting](https://mikezornek.com/for-hire/) but the topic of Elixir employment comes up enough that I thought I'd share what I'm aware of.
 
@@ -20,7 +22,7 @@ I also highly recommend the `#jobs`, `#jobs_chat`, and `#looking_for_contract` r
 
 Elixir Radar, which may be more well known for its weekly newsletter, also hosts [a job board](https://elixir-radar.com/jobs), which is usually promoted in said newsletter emails.
 
-The Elixir Forum has a dedicated [jobs tag](https://elixirforum.com/c/community/elixir-jobs/16) that is less active then the above can still be a helpful link to track.
+The Elixir Forum has a dedicated [jobs tag](https://elixirforum.com/c/community/elixir-jobs/16) that is less active than the above, but can still be a helpful link to track.
 
 ## Don't Let "Requirements" Scare You Away
 
@@ -42,7 +44,7 @@ You can also look for [companies that have been promoted for their Elixir usage]
 
 If you have even a mildly active personal website or social media account, consider adding a static header or profile link to a blog post explaining what kind of job you are looking for. Rename yourself on Twitter or Slack to "Billy Beta is looking for Elixir work" to make it clear, even in unrelated posts that you are available for hire.
 
-If you need to be more stealthy, consider a few private emails to friends explaining your situation and that you are looking for something new. So much of my own works comes from friends of friends. It is very helpful to have wide social nets to allow for good things to happen.
+If you need to be more stealthy, consider a few private emails to friends explaining your situation and that you are looking for something new. So much of my own work comes from friends of friends. It is very helpful to have wide social nets to allow for good things to happen.
 
 ## Be Prepared
 
