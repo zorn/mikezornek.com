@@ -89,26 +89,43 @@ I cribbed `to-spec` and `to-tickets` directly from Matt's workflows. Similar to 
 [`/implement`](https://github.com/zorn/dotfiles/tree/main/claude/skills/implement)
 : Builds an issue (usually souced from a ticket) end to end: branch, test-driven development, review, pull request, and the Copilot feedback loop. This is a core skill I run all the time. My [work version](https://github.com/zorn-rxv/dotfiles/blob/main/claude/skills/implement/SKILL.md) varries a little in that we don't use the GitHub Copiolt PR reviews and so the ordering changes a little. At work I also always have it make draft PRs since I still do read most of the code and really like kicking the tiers in the UI before opening the PR for my teammates to review.
 
-WORK SKILLS `HERE
+Two skills currently live only in my work dotfiles. They cover that manual testing step, before a draft PR goes to my teammates for review.
+
+[`/to-test-plan`](https://github.com/zorn-rxv/dotfiles/tree/main/claude/skills/to-test-plan)
+: Turns a pull request into a manual test plan: a Markdown checklist a reviewer can follow cold in local dev. Every step names the exact link to open, the account to use, and the value to type, and every expected result is a separate **Check** to tick. The skill also carries a list of app quirks a reviewer can't find in the seeds or router, such as which dev login shortcuts exist and where emails land. My new work does not have a dedicated QA person and so there is more pressure to validate user behavior as a dev. These test plans are a good tool to guide me what to verify and can help when I am reviewing a PR I am less familiar with.
+
+[`/run-test-plan`](https://github.com/zorn-rxv/dotfiles/tree/main/claude/skills/run-test-plan)
+: Works through a test plan in headless Chrome with Playwright, writing the plan first if none exists. It ticks each Check it saw pass, leaves failures unticked with a note, and saves the screenshots the plan names. It then looks at every screenshot to confirm it shows what the Check claims, and fixes wrong wording in the plan itself, like a mislabeled button or a changed flash message. Running an automated test plan can add confidence that nothing broke with a refactor or the PR works as expected. Even flipping through the screenshot artifacts can sometimes point out concerns.
+
+One skill from Claude (not in my dotfiles) I use is `/code-review` ([docs](https://code.claude.com/docs/en/code-review-local)). I find this is mostly about correctness and not style (I check for and steer my own style through my `/diff-review`). For my own work I tend to run `/diff-review` first and then `/code-review`. I also use `/code-review` when looking at peer's PR.
 
 ## Work dotfiles
 
-For my day job, I want isolation, so I have a work specific GitHub account and a work-specific dotfiles repo. The skills are mostly the same but do have work-specific choices to match our tooling and projects. This does have the negative requirement to cross update two repos on occation, but that is a cost I am willing to pay for isolation.
-
+For my day job, I want isolation, so I have a work specific GitHub account and a [work-specific dotfiles](https://github.com/zorn-rxv/dotfiles/) repo different from my [personal dotfiles](https://github.com/zorn/dotfiles). The skills are mostly the same but do have work-specific choices to match our tooling and projects. This does have the negative requirement to cross update two repos on occation, but that is a cost I am willing to pay for isolation.
 
 ## Prose
 
-HAving my agents write prose (for PR summaries, PR reviews, findings documents, discovery documents)
+Having my agents write prose (for PR summaries, PR reviews, findings documents, discovery documents) is a touchy subject for me. I feel like I am in a better place with Opus 5.5 and my own skill nudges to [Write to be scanned](https://github.com/zorn/dotfiles/blob/main/claude/CLAUDE.md#write-to-be-scanned) but it is still far from perfect. No doubt in my mind I am forgoing terseness and clarity for speed when relying on this generated prose. For one off things, that is probably acceptable, but for more long lived prose I really am better off writing it myself. Even this blog post right now, I'm typinh out the whole thing. I will use tooling to check my content and suggest grammar changes, but I feel like AI-copy is pretty mid.
 
+## PR Reviews
 
-## CI Guardrails
+When it comes to my peers and their PRs, my general flow is checkout their branch, start up a `/code-review` and while that runs I'll read through the summary and start browsing the code. If there is UI to test I'll launch the server and click around. When the code review agent is done, I'll tell it to capture those concerns in a draft PR review doc in markdown and open in [Zed](https://zed.dev/) for me to read. I tell it to use inline comment and code suggestions where it makes sense. I'll read and challenge some of the findings and the agent will changes to the draft. I'll copy URLS to selected code lines in the PR diff on GitHub and ask it to explain code, or add personal suggestions around this code to be added to the draft. I then tell the agent to post the review to GitHub as a comment or approval.
+
+I like approving as much as I can, trusting my peer to manage the feedback appriopiatly. I might only post a commenting review when there are changes that really should be made before merging. I avoid the GitHub requested changes one, since that puts me personally on the hook to come back and approve and I'd happy just as well if other team memebrs approve, knowing my comments.
+
+While it is tech possible for the GitHub command line to post a draft review for you to finish yourself on GitHub, I found it to be a little buggy and so I'd rather the command line publish a submitted review.
 
 ## Herdr
+
+
+
 
 ## Worktrees and Worktrunk
 
 [`/dispatch`](https://github.com/zorn/dotfiles/tree/main/claude/skills/dispatch)
 : Launches parallel agents into their own worktrees, one per issue or pull request, then reports on them and cleans up the merged ones.
+
+## CI Guardrails
 
 ## Models
 
@@ -124,3 +141,4 @@ I do try to keep my sessions lean and focused. Run /context to see stats, clean 
 
 - More experiments with Pi and local models (work data concerns)
 - Cloud agents (not as much for code gen, but maybe regular platform health verification, docs/repo correctness scans, etc.)
+- Might be helpful to expand test plans to verify UIs in dark and light mode, at different viewport widths.
