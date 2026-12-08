@@ -117,10 +117,37 @@ While it is tech possible for the GitHub command line to post a draft review for
 
 ## Herdr
 
+![](this-is-where-the-fun-begins-star-wars-3205470308.gif)
 
+When I started using AI more agressively in spring 2026 I tended to run it inside Cursor sessions or later multiple Claude terminals. I would do some concurrent work, but usually spread out accross different personal projects. Having multiple terminal windows open wasn't awful but there was room for improvement. 
 
+I eventually watched some videos on [Herdr](https://herdr.dev) and gave it a shot. For me I use the herdr terminal interface and what it allows me to so is have a single terminal window with multiple sessions going. Herdr specifically is built around creating spaces (for your different projects) and tracking agent progress (accross all your shells) -- similar to [tmux](https://tmux.app/). My personal laptop has spaces for:
+
+- `notebook` - my journaling area that I read through [Obsidian](https://obsidian.md/)
+- `dotfiles` - houses my skills and other machine configuration
+- `local_cents` - my recent Automerge proof-of-concept project
+- `elixir-book-club-website` - the simple html page for [book club](https://elixirbookclub.github.io/website/)
+- `flick` - my [RankedVote.app](https://rankedvote.app/) project
+- `learn_elixir_observability` - the repo that houses the `/teach` skill artifacts talked about above.
+- `mikezornek` - my personal website
+
+Each space can have multiple sessions (via horizontal tabs) and if a session is running an Agent you see its status in the agents overview area.
+
+Herdr terminal is very friendly to people who want keyboard shortcut or use the mouse to interact. Internally Herdr runs seperate client and server processes so you can close your terminal window and the sessions do not stop. I'm still on the terminal client, but there is a new Windowed desktop (and mobile) version that allow you to do some [really crazy and fun customization](https://herdr.dev/gallery/). That is a future learning project for me.
+
+I've been enjoying herdr and while the organization habbits it enables are helpful they are not by themselves ground breaking. For that we need to talk about Worktrunk.
 
 ## Worktrees and Worktrunk
+
+Early on learning AI-assisted coding you should go slow, really try to learn and understand the tools. After a certain level of comfort you way want to start to work on multiple things at the same time and this can be a real problem.
+
+It starts with just simple file editing isolation. You can't kick off two agents to work from the same repo root, else all the commits get messed up. A simple approach could be having multiple copies of your project repo (clone-a, clone-b, clone-c). Kick off agents in each and let them work concurrently. For a simple static html thing that might work but for anything of reasonable complexity you will have shared things like databases or port conflicts when running the web app.
+
+I'd generalize and say there are two approaches one can take, containorization (pure isolation) and git worktrees with special configs (simulated isolation). 
+
+Containers are probably the more safe and durable of the approaches, and any such investment can likely help with the idea of running structured agents in the cloud. I have not done much with this style to date. Instead I've slowly evolved my simulated isolation via git worktrees and a tool called [Worktrunk](https://worktrunk.dev/).
+
+Using git worktrees you can kind of isolate files but it is is not without its challenges. Specificially with an Elixir project a shared dependency folder or a build artifacts folder can get into some wierd states when shared accross worktrees. Additionally to actually get a Elixir Phoenix app to run in isolation it really needs its own database and ports -- this is where I utilize Worktrunk. It helps me with quality of life things to make sure I can quickly make a new worktree space that quickly duplicated the build and dependency artifacts, the database and generate a random port to build in isolation. I team this up with Herdr which displays worktrees under the project space. What I end up with is a root space where I keep up to date with main and do general high level work and then `/dispatch` new worktrees to start a new agent on an `/implement` tasks or a peer PR review. New skill:
 
 [`/dispatch`](https://github.com/zorn/dotfiles/tree/main/claude/skills/dispatch)
 : Launches parallel agents into their own worktrees, one per issue or pull request, then reports on them and cleans up the merged ones.
