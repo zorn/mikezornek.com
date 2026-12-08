@@ -28,7 +28,7 @@ hugo server
 To make a new post:
 
 ```bash
-hugo new posts/2026/11/finding-an-elixir-job/index.md
+hugo new posts/2026/12/ai-workflow-notes/index.md
 ```
 
 ## The `reborn` theme.
