@@ -40,10 +40,10 @@ These are skills the agent can invoke directly, or that a larger workflow invoke
 : Writes a pull request that tells the story of a change (the problem, the fix, and what deserves the reviewer's attention) and then opens it.
 
 [`research`](https://github.com/zorn/dotfiles/tree/main/claude/skills/research)
-: Investigates a question against high-trust primary sources and saves the findings as a Markdown file in the repo. I kick off research agents a lot: to understand the code patterns of a repo (or even multiple repos in an organization), to look for coding norms in the Elixir open source community, or to survey third-party library options and documentation. The research artifact is usually only helpful to me for making a decision, or as a reference while developing a single epic or issue. I don't like committing these to a project repo, since I don't want agents trying to keep the research note up to date, or getting sidetracked by it while searching the repo for various terms. A GitHub wiki or discussions might be a better home, somewhere they can be shared with others.
+: Investigates a question against high-trust primary sources and saves the findings as a Markdown file in the repo. I kick off research agents a lot: to understand the code patterns of a repo (or even multiple repos in an organization), to look for coding norms in the Elixir open-source community, or to survey third-party library options and documentation. The research artifact is usually only helpful to me for making a decision, or as a reference while developing a single epic or issue. I don't like committing these to a project repo, since I don't want agents trying to keep the research note up to date, or getting sidetracked by it while searching the repo for various terms. A GitHub wiki or discussions might be a better home, somewhere they can be shared with others.
 
 [`tdd`](https://github.com/zorn/dotfiles/tree/main/claude/skills/tdd)
-: Guides test-first development and integration tests. Rarely called directly but a member of the workflows talked about below.
+: Guides test-first development and integration tests. I rarely call it directly, but the workflows below use it.
 
 ### Human invoked
 
@@ -94,7 +94,7 @@ Two skills currently live only in my work dotfiles. They cover that manual testi
 [`/run-test-plan`](https://github.com/zorn-rxv/dotfiles/tree/main/claude/skills/run-test-plan)
 : Works through a test plan in headless Chrome with Playwright, writing the plan first if none exists. It ticks each Check it saw pass, leaves failures unticked with a note, and saves the screenshots the plan names. It then looks at every screenshot to confirm it shows what the Check claims, and fixes wrong wording in the plan itself, like a mislabeled button or a changed flash message. Running an automated test plan adds confidence that a refactor didn't break anything, or that the PR works as expected. Even flipping through the screenshots can sometimes surface concerns. I do get more value by working through the test plan manually when trying to learn and understand a new feature, but this automated option is handy under a tight deadline.
 
-One skill I use that comes with Claude Code (not in my dotfiles) is `/code-review` ([docs](https://code.claude.com/docs/en/code-review-local)). For my own work I tend to run `/diff-review` first (for style) and then `/code-review` (for correctness). 
+One skill I use that comes with Claude Code (not in my dotfiles) is `/code-review` ([docs](https://code.claude.com/docs/en/code-review-local)). For my own work I tend to run `/diff-review` first (for style) and then `/code-review` (for correctness).
 
 ## Work dotfiles
 
@@ -102,7 +102,7 @@ For my day job I want isolation, so I have a work-specific GitHub account and a 
 
 ## Prose
 
-Having my agents write prose (for PR summaries, PR reviews, findings documents, discovery documents) is a touchy subject for me. I'm in a better place recently with Opus 5.5 and my own skill nudges to [write to be scanned](https://github.com/zorn/dotfiles/blob/main/claude/CLAUDE.md#write-to-be-scanned), but it's still far from perfect. No doubt I am giving up terseness and clarity for speed when I rely on generated prose. For one-off things that is probably acceptable, but for longer-lived prose I really am better off writing it myself. Even this blog post: I'm typing out the whole thing myself. I use tooling to check my content and suggest grammar changes, but I feel like AI-originated copy is pretty mid.
+Having my agents write prose (for PR summaries, PR reviews, findings documents, discovery documents) is a touchy subject for me. I'm in a better place lately with Opus 5.5 and my own skill nudges to [write to be scanned](https://github.com/zorn/dotfiles/blob/main/claude/CLAUDE.md#write-to-be-scanned), but it's still far from perfect. No doubt I am giving up terseness and clarity for speed when I rely on generated prose. For one-off things that is probably acceptable, but for longer-lived prose I really am better off writing it myself. Even this blog post: I'm typing out the whole thing myself. I use tooling to check my content and suggest grammar changes, but I feel like AI-originated copy is pretty mid.
 
 ## PR reviews
 
@@ -124,7 +124,7 @@ I eventually watched some videos on [Herdr](https://herdr.dev) and gave it a sho
 - `local_cents`: my recent Automerge proof-of-concept project
 - `elixir-book-club-website`: the simple HTML page for the [book club](https://elixirbookclub.github.io/website/)
 - `flick`: my [RankedVote.app](https://rankedvote.app/) project
-- `learn_elixir_observibility`: the repo that houses the `/teach` lessons mentioned above (yes that typo is real and I've kept it for accuracy)
+- `learn_elixir_observibility`: the repo that houses the `/teach` lessons mentioned above (yes, that typo is real, and I've kept it for accuracy)
 - `mikezornek`: my personal website
 
 Each space can have multiple sessions (via horizontal tabs), and if a session is running an agent, you see its status in the agents overview area.
@@ -133,7 +133,7 @@ The Herdr terminal is friendly whether you prefer keyboard shortcuts or the mous
 
 I've been enjoying Herdr, and while the organization habits it enables are helpful, they are not groundbreaking by themselves. For that we need to talk about Worktrunk.
 
-## Git Worktrees and Worktrunk
+## Git worktrees and Worktrunk
 
 Early on in learning AI-assisted coding, you should go slow and really try to learn and understand the tools. After a certain level of comfort, you may want to start working on multiple things at the same time, and this can be a real problem.
 
@@ -143,7 +143,7 @@ I'd generalize and say there are two approaches: containerization (pure isolatio
 
 Containers are probably the safer and more durable approach, and that investment can likely help with running structured agents in the cloud. I have not done much with this style to date. Instead I've slowly evolved my simulated isolation via git worktrees and a tool called [Worktrunk](https://worktrunk.dev/).
 
-[Git worktrees](https://git-scm.com/docs/git-worktree) isolate files, but not without challenges. Specifically, with an Elixir project, a shared dependency folder or build artifacts folder can get into some weird states when shared across worktrees. Additionally, to actually run an Elixir Phoenix app in isolation, it really needs its own database and ports. This is where Worktrunk comes in. It handles the developer quality-of-life work so I can quickly make a new worktree that duplicates the build and dependency artifacts, clone the database, and picks a random port to run this new space in isolation. I team this up with Herdr, which displays worktrees under the project space. What I end up with is a root space where I keep up to date with main and do general, high-level work. From there I `/dispatch` new worktrees to start an agent on an `/implement` task or a peer PR review. That's a new skill:
+[Git worktrees](https://git-scm.com/docs/git-worktree) isolate files, but not without challenges. Specifically, with an Elixir project, a shared dependency folder or build artifacts folder can get into some weird states when shared across worktrees. Additionally, to actually run an Elixir Phoenix app in isolation, it really needs its own database and ports. This is where Worktrunk comes in. It handles the developer quality-of-life work so I can quickly make a new worktree that duplicates the build and dependency artifacts, clones the database, and picks a random port to run this new space in isolation. I team this up with Herdr, which displays worktrees under the project space. What I end up with is a root space where I keep up to date with main and do general, high-level work. From there I `/dispatch` new worktrees to start an agent on an `/implement` task or a peer PR review. That's a new skill:
 
 [`/dispatch`](https://github.com/zorn/dotfiles/tree/main/claude/skills/dispatch)
 : Launches parallel agents into their own worktrees, one per issue or pull request, then reports on them and cleans up the merged ones.
@@ -152,7 +152,7 @@ Containers are probably the safer and more durable approach, and that investment
    alt="A Herdr terminal window. The left sidebar lists seven project spaces, with flick and local_cents each showing a linked worktree for an issue branch, '#368 ballot reminder' and '#318 ofx import'. Below it, an agents list shows five Claude agents across those spaces. The main pane shows a Claude Code session greeting blog readers with ASCII art."
    caption="Herdr with two issue worktrees and five Claude agents running at once." >}}
 
-Parallelizing work is not without it's own mental tradeoffs. As you jump from agent to agent you have to shift your brain a lot and it can be taxing. I tend to use it for the more simple, well shaped work. If I am working through a complex problem, I prefer to stay single threaded in my head.
+Parallelizing work is not without its own mental tradeoffs. As you jump from agent to agent, you have to shift your brain a lot, and it can be taxing. I tend to parallelize the simpler, well-shaped work. If I am working through a complex problem, I prefer to stay single-threaded in my head.
 
 ## CI guardrails
 
@@ -164,7 +164,7 @@ I've [blogged about CI suggestions for AI before](/posts/2026/7/guarding-against
 - A custom Credo check that [bans `open_browser` in committed tests](https://github.com/zorn/local_cents/pull/295) in LocalCents.
 - A check that [gates net-new Credo and Sobelow skips](https://github.com/zorn/local_cents/pull/296) and edits to guardrail config in LocalCents, so an agent can't quietly turn a check off to get to green.
 
-## Models and Tokens
+## Models and tokens
 
 My daily driver is Opus 5.5 on high effort, with Fable for more complex things. Work pays per-token API costs, and generally I'm not capped, but I try to be responsible. For personal use I have the $100/month Claude plan, which works fine for the most part (to be frank, my side project development has been pretty quiet since starting the full-time job, so the plan is lightly used right now).
 
@@ -172,7 +172,7 @@ What about "extra tokens"? For the most part I don't try to tokenmax. Some peopl
 
 If you do have spare tokens and want to put them to use, maybe run more browser-based UI verification, do security audits, search for N+1 queries, missing database indexes, or missing alt text and other accessibility issues, or run performance experiments on high-traffic areas of the app.
 
-I try to keep my sessions lean and focused, usually working toward writing an issue or implementing a PR and then closing the session before doing something new. I run `/context` to see stats and understand what is filling up my context. I suspect if you compact context often, you get a lot of drift and noise, though again that's more of a gut feel without proof. I know some people just use the same session forever and claim no problem. 🤷‍♂️
+I try to keep my sessions lean and focused, usually working toward writing an issue or implementing a PR and then closing the session before doing something new. I run `/context` to see stats and understand what is filling up my context. I suspect if you compact context often, you get a lot of drift and noise, though again that's more of a gut feel without proof. I know some people just use the same session forever and report no problems. 🤷‍♂️
 
 ## Tidewave
 
@@ -189,12 +189,12 @@ A few learning projects on the horizon:
 - Expanding test plans to verify UIs in dark and light mode and at different viewport widths.
 - More ambitious throwaway branches of big ideas at work, which I've been told to consider. We deploy PRs to review environments, so this could be a way to make more informed versions of my current throwaway prototypes.
 - Trying out [Rex](https://www.superlogical.com/), which some coworkers use. I think the big value they get is coordinating agents running on different hardware and/or controlling them from a phone (which I probably won't do).
-- Improving my review tooling. I've started [cataloging defects](https://github.com/zorn-rxv/dotfiles/pull/74) I find via my own code review tooling and PR feedback I get from others, so I can improve my review tooling over time. I've also started an [intentional review loop](https://github.com/zorn-rxv/dotfiles/pull/73) of feedback and fixes. The core idea is that follow-up reviews only review the patches from previous feedback. If I just keep rerunning a code review agent over the same PR, it gets very noisy and often wants to fix things out of the PR's scope.
+- Improving my review tooling. I've started [cataloging defects](https://github.com/zorn-rxv/dotfiles/pull/74) I find via my own code review tooling and PR feedback I get from others, so I can tune those tools over time. I've also started an [intentional review loop](https://github.com/zorn-rxv/dotfiles/pull/73) of feedback and fixes. The core idea is that follow-up reviews only review the patches from previous feedback. If I just keep rerunning a code review agent over the same PR, it gets very noisy and often wants to fix things out of the PR's scope.
 
-## Final Thoughts
+## Final thoughts
 
-There is a lot here, and I would not expect anyone to start at this level of complexity. My general advice is to start small, with intent on a specific problem you are trying to solve in your software devleopment workflow and just keep evolving little by little. 
+There is a lot here, and I would not expect anyone to start at this level of complexity. My general advice is to start small, focus on a specific problem you are trying to solve in your software development workflow, and keep evolving little by little.
 
-I'll also warn you to avoid getting distracted by dev tooling improvements. Find a balance of hour spent per week to improving you tools and actually solving problems for people. Tools need to be a means to an end, and right now the tooling is evovlving very quickly. If you spend too high a ratio working on tools you may find your tooling idea to be surpased by something brand new in two months.
+I'll also warn you to avoid getting distracted by dev tooling improvements. Find a balance between the hours you spend each week improving your tools and the hours you spend actually solving problems for people. Tools need to be a means to an end, and right now the tooling is evolving very quickly. If you spend too much of your time on tools, you may find your tooling idea surpassed by something brand new in two months.
 
 I hope this was helpful. I'd love to hear what is and is not working for you, and what your own plans are for 2027.
