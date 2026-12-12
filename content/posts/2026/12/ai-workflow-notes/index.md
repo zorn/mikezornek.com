@@ -2,13 +2,6 @@
 title: "AI Workflow Notes, December 2026"
 date: 2026-12-11T21:30:00-05:00
 description: A snapshot of the skills, tools, and habits I use to code with AI today, six months after my last check-in.
-# An authored image, if this post has one: name a file in this post's own
-# bundle. Left commented out, the post takes a generated social card built from
-# its title and description, which is right for most posts. Either way, Hugo
-# auto-detects a bundle file named *feature*, *cover*, or *thumbnail*.
-# images:
-#   - thumb.jpeg
-draft: true
 pain: AI tooling changes so fast that six-month-old advice already feels stale, and it's hard to see what a working setup looks like today
 fix: share a concrete snapshot of my current skills, Herdr and Worktrunk setup, and daily habits, each linked to its source
 bob-promise: after reading this you'll have a list of real skills and tools to borrow from, with links to the source of each
@@ -22,7 +15,7 @@ About six months ago I wrote [My Notes on Three Years of Coding with AI](/posts/
 
 ## Skills
 
-In that post I shared that I was using a bunch of [Matt Pocock's skills](https://github.com/mattpocock/skills) and finding value in them. I also mentioned an interest in forking them into my own thing, and that work is done. My [dotfiles repo](https://github.com/zorn/dotfiles) now owns my skills (alongside a bunch of other machine configuration). I like owning the skills. It keeps me more in control and much less susceptible to a third-party injection. I also customize the skills for my own work habits and environments. Matt builds his repo as a tool for others, so there is a lot of structure in it to support, say, different ticketing platforms, where I might only use GitHub (or something more custom, see below).
+In that post I shared that I was using a bunch of [Matt Pocock's skills](https://github.com/mattpocock/skills) and finding value in them. I also mentioned an interest in forking them into my own thing, and that work is done. My [dotfiles repo](https://github.com/zorn/dotfiles) now owns my skills (alongside a bunch of other machine configuration). I like owning the skills. It keeps me more in control and much less susceptible to a third-party injection. I also customize the skills for my own work habits and environments. Matt builds his repo as a tool for others, so there is a lot of structure in it to support, say, different issue trackers, where I might only use GitHub (or something more custom, see below).
 
 ### Agent invocable
 
@@ -63,7 +56,7 @@ These skills set `disable-model-invocation: true`, so they only run when I type 
 : Runs a full-project security audit of an Elixir or Phoenix app with Hex and Sobelow scans, a manual hunt, and a skeptical second reviewer. Forked from [Paraxial.io](https://github.com/paraxialio/skills).
 
 [`/grill`](https://github.com/zorn/dotfiles/tree/main/claude/skills/grill)
-: Interviews me in batched rounds of questions to pressure-test a plan or design before any of it gets built. I run this to talk through issues or small changes. The outcome of those sessions is usually tickets to work on. Sometimes I also `/grill` and say `review and update issue 123`, since the state of the system may have changed since the issue was written. And because agents are non-deterministic, it sometimes just finds new things to note.
+: Interviews me in batched rounds of questions to pressure-test a plan or design before any of it gets built. I run this to talk through issues or small changes. The outcome of those sessions is usually issues to work on. Sometimes I also `/grill` and say `review and update issue 123`, since the state of the system may have changed since the issue was written. And because agents are non-deterministic, it sometimes just finds new things to note.
 
 [`/handoff`](https://github.com/zorn/dotfiles/tree/main/claude/skills/handoff)
 : Compacts the current conversation into a document another agent session can pick up. This is a Matt skill that I ported but have not used much day to day. I tend to have a session write its outcomes as issues and just end the session there.
@@ -86,12 +79,12 @@ These skills set `disable-model-invocation: true`, so they only run when I type 
 : Turns what we already discussed in the conversation into a specification (spec) and publishes it as a GitHub issue.
 
 [`/to-tickets`](https://github.com/zorn/dotfiles/tree/main/claude/skills/to-tickets)
-: Breaks a plan or spec into [tracer-bullet](https://wiki.c2.com/?TracerBullets) tickets, each declaring what blocks it, published as GitHub issues.
+: Breaks a plan or spec into [tracer-bullet](https://wiki.c2.com/?TracerBullets) GitHub issues, each declaring what blocks it.
 
-I cribbed `/to-spec` and `/to-tickets` directly from Matt's workflows. Similar to research, I do not commit the spec to the repo, so it feels like a throwaway artifact to me. I usually keep the spec on the [parent epic issue](https://github.com/zorn/local_cents/issues/229) in GitHub, but it's not something I spend much time with. I spend more time with the tickets. Depending on the project, I might also push the agent to make sure each ticket is deliverable on its own. If you are working on a private proof of concept, you can merge things without much care, but in a production app you might value continuous integration of code changes and not want to break things while you are on step 2 of 6. Feature flags or other patterns can help here, but it's something to keep in mind when you are shaping tickets.
+I cribbed `/to-spec` and `/to-tickets` directly from Matt's workflows. Similar to research, I do not commit the spec to the repo, so it feels like a throwaway artifact to me. I usually keep the spec on the [parent epic issue](https://github.com/zorn/local_cents/issues/229) in GitHub, but it's not something I spend much time with. I spend more time with the issues. Depending on the project, I might also push the agent to make sure each issue is deliverable on its own. If you are working on a private proof of concept, you can merge things without much care, but in a production app you might value continuous integration of code changes and not want to break things while you are on step 2 of 6. Feature flags or other patterns can help here, but it's something to keep in mind when you are shaping issues.
 
 [`/implement`](https://github.com/zorn/dotfiles/tree/main/claude/skills/implement)
-: Builds new work (usually sourced from an issue) end to end: branch, test-driven development, review, pull request, and the Copilot feedback loop. This is a core skill I run all the time. My [work version](https://github.com/zorn-rxv/dotfiles/blob/main/claude/skills/implement/SKILL.md) varies a little: we don't use GitHub Copilot PR reviews at work, so the ordering changes. At work I also always have it open draft PRs, since I still read most of the code and really like kicking the tires in the UI before opening the PR for my teammates to review.
+: Builds new work (usually sourced from an issue) end to end: branch, test-driven development, review, pull request, and the Copilot feedback loop. This is a core skill I run all the time. My [work version](https://github.com/zorn-rxv/dotfiles/blob/main/claude/skills/implement/SKILL.md) (I keep a separate dotfiles repo for my day job, more on that below) varies a little: we don't use GitHub Copilot PR reviews at work, so the ordering changes. At work I also always have it open draft PRs, since I still read most of the code and really like kicking the tires in the UI before opening the PR for my teammates to review.
 
 Two skills currently live only in my work dotfiles. They cover that manual testing step, before a draft PR goes to my teammates for review.
 
@@ -187,7 +180,7 @@ We have a team license for [Tidewave](https://tidewave.ai/), and I'm starting to
 
 A few learning projects on the horizon:
 
-- More experiments with Pi and local models. At work we have privacy and regulatory restrictions to be mindful of, and currently I don't let a Claude agent go near production data (though it can hand me SQL to run that returns aggregate counts and totals). I would like to add more tracing to our Grafana and then use Pi and some local models to help analyze that data.
+- More experiments with [Pi](https://pi.dev/), the open-source coding harness, and local models. At work we have privacy and regulatory restrictions to be mindful of, and currently I don't let a Claude agent go near production data (though it can hand me SQL to run that returns aggregate counts and totals). I would like to add more tracing to our Grafana and then use Pi and some local models to help analyze that data.
 - Cloud agents, not so much for code generation, but maybe for regular platform health checks or docs and repo correctness scans. I'm very invested in my local dev tooling and skills, which are hard to replicate in cloud agents.
 - Agent observability (cost, tool use, performance, evaluating different models).
 - Adding agent interfaces to my own software, such as a private MCP server for production that is built to intentionally sanitize PII and PHI.
